@@ -3,8 +3,8 @@
 header('Content-Type: application/json; charset=utf-8');
 
 $acao = $_GET['acao'] ?? '';
-$n1 = $_GET['n1'] ?? 0;
-$n2 = $_GET['n2'] ?? 0;
+$n1 = $_GET['n1'] ?? null;
+$n2 = $_GET['n2'] ?? null;
 
 if (empty($acao)) {
     $host = $_SERVER['HTTP_HOST'] ?? 'localhost:8000';
@@ -54,15 +54,25 @@ $resultado = 0;
 
 switch ($acao) {
     case 'somar':
-        $resultado = $n1 + $n2;
+        if (!is_numeric($n1) || !is_numeric($n2)) {
+            $resultado = "Erro: n1 e n2 devem ser números.";
+        } else {
+            $resultado = $n1 + $n2;
+        }
         break;
 
     case 'subtrair':
-        $resultado = $n1 - $n2;
+        if (!is_numeric($n1) || !is_numeric($n2)) {
+            $resultado = "Erro: n1 e n2 devem ser números.";
+        } else {
+            $resultado = $n1 - $n2;
+        }
         break;
 
     case 'par':
-        if ($n1 % 2 == 0) {
+        if (!is_numeric($n1)) {
+            $resultado = "Erro: n1 deve ser um número.";
+        } elseif ($n1 % 2 == 0) {
             $resultado = "Par";
         } else {
             $resultado = "Impar";
@@ -70,11 +80,15 @@ switch ($acao) {
         break;
 
     case 'quadrado':
-        $resultado = $n1 * $n1;
+        if (!is_numeric($n1)) {
+            $resultado = "Erro: n1 deve ser um número.";
+        } else {
+            $resultado = $n1 * $n1;
+        }
         break;
 
     default:
-        $resultado = "Erro: Ação não reconhecida. Acesse a raiz da API para ver a documentação.";
+        $resultado = "Erro: Ação desconhecida.";
 }
 
 echo json_encode(['resultado' => $resultado], JSON_UNESCAPED_UNICODE);
