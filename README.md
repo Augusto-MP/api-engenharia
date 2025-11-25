@@ -5,6 +5,7 @@ Esta API foi desenvolvida como parte do trabalho de Engenharia de Software. Ela 
 ## Como Usar
 
 URL Base: http://localhost:8000/api.php
+https://cct.uenp.edu.br/coleti/es2/marcal/api.php
 
 Para utilizar a API, voce deve fazer requisicoes GET para a URL Base enviando os parametros conforme descrito abaixo.
 
